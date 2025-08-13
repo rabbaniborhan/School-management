@@ -22,6 +22,7 @@ const Home = () => {
         navPath={true}
         subPath={true}
       />
+
       <LatestNews />
       <Table />
       <InfoSection />
