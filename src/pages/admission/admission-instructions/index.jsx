@@ -1,4 +1,4 @@
-import React from "react";
+import Link from "next/link";
 import { LayoutSecond } from "../../../components";
 
 const AdmissionInstructions = () => {
@@ -20,13 +20,13 @@ const AdmissionInstructions = () => {
             </p>
             <p>
               ২। Pay Slip Download করার জন্য{" "}
-              <a href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
+              <Link href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
                 এখানে ক্লিক
-              </a>{" "}
+              </Link>{" "}
               করুন এবং Student Applicant Copy Download করার জন্য{" "}
-              <a href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
+              <Link href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
                 এখানে ক্লিক
-              </a>{" "}
+              </Link>{" "}
               করুন।
             </p>
             <p>
@@ -45,18 +45,18 @@ const AdmissionInstructions = () => {
             <p>
               ১। Online এ Monthly Fee Payment এর জন্য Student ID জানা আবশ্যক ।
               শিক্ষার্থীরা --{" "}
-              <a href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
+              <Link href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
                 এখানে ক্লিক
-              </a>{" "}
+              </Link>{" "}
               -- করে বর্তমান Class এবং Section এর নাম Select করে Student ID জেনে
               নিন। Student ID না পেলে সংশ্লিষ্ঠ স্কুল ও কলেজে যোগাযোগ করুন।
             </p>
             <p>
               ২। Student ID পেলে আপনার বকেয়া ফিস কত হয়েছে বা কত টাকা পরিশোধ করতে
               হবে তা জানতে --{" "}
-              <a href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
+              <Link href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
                 এখানে ক্লিক
-              </a>{" "}
+              </Link>{" "}
               -- করুন।
             </p>
             <p>
@@ -65,16 +65,16 @@ const AdmissionInstructions = () => {
             </p>
             <p>
               ৪। Pay Slip Download করার জন্য --{" "}
-              <a href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
+              <Link href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
                 এখানে ক্লিক
-              </a>{" "}
+              </Link>{" "}
               -- করুন।
             </p>
             <p>
               ৫। Student Ledger Download করার জন্য --{" "}
-              <a href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
+               <Link href='#' className='p-1 text-white rounded bg-[#1EB3A6]'>
                 এখানে ক্লিক
-              </a>{" "}
+              </Link>{" "}
               -- করুন (বিঃদ্রঃ Payment করার একদিন পর Student Ledger টি Update
               হবে)।
             </p>

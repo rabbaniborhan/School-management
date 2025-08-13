@@ -1,172 +1,121 @@
-import React from "react";
 
 const SchoolPaymentDetails = () => {
   return (
-    <div>
-      <div className='lg:w-3/4 w-11/12 mx-auto bg-white border border-gray-300 lg:p-10 p-5'>
-        <div className='lg:flex justify-between capitalize'>
-          <div className='font-corsiva flex lg:justify-between items-center capitalize'>
-            <div className='space-y-4 font-semibold text-base'>
-              <p>Student name</p>
-              <p>class</p>
-              <p>roll no</p>
+    <div className="space-y-8">
+      {/* Student Details */}
+      <div className="lg:w-3/4 w-11/12 mx-auto bg-white border border-gray-200 shadow-sm rounded-lg p-6 lg:p-10">
+        {/* Top Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Left Column */}
+          <div className="flex gap-6">
+            <div className="space-y-3 font-semibold text-gray-700">
+              <p>Student Name</p>
+              <p>Class</p>
+              <p>Roll No</p>
             </div>
-            <div className='lg:mx-14 ml-4 lg:ml-0 lg:mr-0 mr-12 space-y-4'>
-              <p>:</p>
-              <p>:</p>
-              <p>:</p>
-            </div>
-            <div className='space-y-4 text-md'>
-              <p>Shanto Kumar</p>
-              <p>Ten</p>
-              <p>9120</p>
+            <div className="space-y-3 text-gray-600">
+              <p>: Shanto Kumar</p>
+              <p>: Ten</p>
+              <p>: 9120</p>
             </div>
           </div>
-          <div className='flex justify-between capitalize'>
-            <div className='lg:w-1/5 font-semibold text-base space-y-4 lg:-mr-10 -ml-4 lg:ml-0'>
-              <p className='w-16'>Section</p>
-              <p className='w-16'>Session</p>
-              <p className='w-16'>Phone</p>
-            </div>
-            <div className='lg:ml-24 lg:mr-10 space-y-4'>
-              <p>:</p>
-              <p>:</p>
-              <p>:</p>
-            </div>
-            <div className='text-md space-y-4'>
+
+          {/* Right Column */}
+          <div className="flex gap-6">
+            <div className="space-y-3 font-semibold text-gray-700">
+              <p>Section</p>
               <p>Session</p>
-              <p>2022</p>
-              <p>01647622755</p>
+              <p>Phone</p>
+            </div>
+            <div className="space-y-3 text-gray-600">
+              <p>: A</p>
+              <p>: 2022</p>
+              <p>: 01647622755</p>
             </div>
           </div>
         </div>
 
-        <div className='overflow-x-auto lg:overscroll-x-none'>
-          <table className='w-full mx-auto mt-10'>
-            <thead>
-              <tr className='bg-[#97F4EC]'>
-                <th className='py-3 px-5 font-bold border-x-[0.5px] border-gray-300 text-left'>
-                  Sl
-                </th>
-                <th className='py-3 px-5 font-bold border-x-[0.5px] border-gray-300 text-left'>
-                  Description
-                </th>
-                <th className='py-3 px-5 font-bold border-x-[0.5px] border-gray-300 text-left'>
-                  Month
-                </th>
-                <th className='py-3 px-5 w-60 font-bold border-x-[0.5px] border-gray-300 text-right'>
-                  Amount
-                </th>
+        {/* Payment Table */}
+        <div className="overflow-x-auto mt-8">
+          <table className="w-full border border-gray-200 rounded-lg overflow-hidden">
+            <thead className="bg-teal-200 text-gray-800">
+              <tr>
+                <th className="py-3 px-5 text-left">Sl</th>
+                <th className="py-3 px-5 text-left">Description</th>
+                <th className="py-3 px-5 text-left">Month</th>
+                <th className="py-3 px-5 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody className='text-gray-500 border-[0.5px] border-gray-300'>
-              {/* ------------------------Admission fee row---------------------- */}
-              <tr className='border-x-[0.5px] border-gray-300 bg-[#FFFFFF]'>
-                <td className='py-3 px-5 text-left font-semibold'>1</td>
-                <td className='py-3 px-5 text-left font-semibold border-x-[0.5px] border-gray-300'>
-                  Admission fee
-                </td>
-                <td className='py-3 px-5 text-left font-semibold'>
-                  Jan - June
-                </td>
-                <td className='py-3 px-5 text-right font-semibold border-x-[0.5px] border-gray-300'>
-                  500
-                </td>
+            <tbody className="text-gray-700">
+              <tr className="bg-white">
+                <td className="py-3 px-5">1</td>
+                <td className="py-3 px-5">Admission Fee</td>
+                <td className="py-3 px-5">Jan - June</td>
+                <td className="py-3 px-5 text-right">500</td>
               </tr>
-
-              {/* -------------------------Tution fee row--------------------------  */}
-              <tr className='border-x-[0.5px] border-gray-300 bg-[#F0F0F0]'>
-                <td className='py-3 px-5 text-left font-semibold border-x-[0.5px] border-gray-300'>
-                  2
-                </td>
-                <td className='py-3 px-5 text-left font-semibold border-x-[0.5px] border-gray-300'>
-                  Tution fee
-                </td>
-                <td className='py-3 px-5 text-left font-semibold border-x-[0.5px] border-gray-300'>
-                  -
-                </td>
-                <td className='py-3 px-5 text-right font-semibold border-x-[0.5px] border-gray-300'>
-                  3000
-                </td>
+              <tr className="bg-gray-50">
+                <td className="py-3 px-5">2</td>
+                <td className="py-3 px-5">Tuition Fee</td>
+                <td className="py-3 px-5">-</td>
+                <td className="py-3 px-5 text-right">3000</td>
               </tr>
-
-              {/* ---------------------------Exam fee row--------------------------- */}
-              <tr className='border-x-[0.5px] border-gray-300 bg-[#ffffff]'>
-                <td className='py-3 px-5 text-left font-semibold border-x-[0.5px] border-gray-300'>
-                  3
-                </td>
-                <td className='py-3 px-5 text-left font-semibold border-x-[0.5px] border-gray-300'>
-                  Exam fee
-                </td>
-                <td className='py-3 px-5 text-left font-semibold'>-</td>
-                <td className='py-3 px-5 text-right font-semibold border-x-[0.5px] border-gray-300'>
-                  500
-                </td>
+              <tr className="bg-white">
+                <td className="py-3 px-5">3</td>
+                <td className="py-3 px-5">Exam Fee</td>
+                <td className="py-3 px-5">-</td>
+                <td className="py-3 px-5 text-right">500</td>
               </tr>
-
-              {/* -------------------------Registration fee row--------------------- */}
-              <tr className='border-x-[0.5px] border-gray-300 bg-[#F0F0F0]'>
-                <td className='py-3 px-5 text-left font-semibold border-x-[0.5px] border-gray-300'>
-                  3
-                </td>
-                <td className='py-3 px-5 text-left font-semibold border-x-[0.5px] border-gray-300'>
-                  Registration fee
-                </td>
-                <td className='py-3 px-5 text-left font-semibold'>-</td>
-                <td className='py-3 px-5 text-right font-semibold border-x-[0.5px] border-gray-300'>
-                  2000
-                </td>
+              <tr className="bg-gray-50">
+                <td className="py-3 px-5">4</td>
+                <td className="py-3 px-5">Registration Fee</td>
+                <td className="py-3 px-5">-</td>
+                <td className="py-3 px-5 text-right">2000</td>
               </tr>
-
-              {/* ------------------------Total fees row----------------------------- */}
             </tbody>
           </table>
         </div>
 
-        <div className='flex justify-between items-center'>
-          <div className='flex-1'>
-            <div className='flex gap-3 mt-14'>
-              <p className='w-32 font-semibold'>Payment Method</p>
-              <p>:</p>
-              <p>Bkash</p>
+        {/* Payment Confirmation */}
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mt-8 gap-6">
+          <div>
+            <div className="flex gap-3 items-center">
+              <p className="font-semibold text-gray-700">Payment Method:</p>
+              <span className="text-gray-600">Bkash</span>
             </div>
-            <div className='mt-5'>
+            <div className="mt-4 flex items-center">
               <input
-                type='checkbox'
-                name='paymentCheck'
-                id='payment'
-                className='w-3 h-3 mr-2'
+                type="checkbox"
+                id="paymentCheck"
+                className="w-4 h-4 text-teal-500 border-gray-300 rounded"
               />
-              <label className='text-gray-500' htmlFor='payment'>
-                I have checked the payment details Properly and want to procced.
+              <label htmlFor="paymentCheck" className="ml-2 text-sm text-gray-500">
+                I have checked the payment details properly and want to proceed.
               </label>
             </div>
           </div>
-          <div className='w-2/5 flex justify-end items-end gap-11'>
-            <span>
+
+          {/* Payment Summary */}
+          <div className="flex gap-8">
+            <div className="text-gray-700 font-semibold space-y-1">
               <p>Total Payable</p>
               <p>Paid</p>
-              <p className='text-red-500'>Due</p>
-            </span>
-            <span>
-              <p>:</p>
-              <p>:</p>
-              <p>:</p>
-            </span>
-            <span className='text-right mr-4'>
+              <p className="text-red-500">Due</p>
+            </div>
+            <div className="text-gray-700 font-semibold space-y-1 text-right">
               <p>2000</p>
               <p>1500</p>
-              <p className='text-red-500'>500</p>
-            </span>
+              <p className="text-red-500">500</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className='w-3/4 flex justify-end items-end gap-3 mx-auto mt-16'>
-        <button className='ring-1 ring-[#5BC0B7] text-[#5BC0B7] py-3 w-36 rounded-md'>
+      {/* Buttons */}
+      <div className="w-3/4 flex justify-end gap-4 mx-auto">
+        <button className="border border-teal-500 text-teal-500 py-2 px-6 rounded-lg hover:bg-teal-50 transition">
           Back
         </button>
-        <button className='bg-primary text-white py-3 w-36 rounded-md'>
+        <button className="bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary-dark transition">
           Download
         </button>
       </div>

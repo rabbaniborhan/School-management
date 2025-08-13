@@ -2,40 +2,54 @@ import React from "react";
 import { Selector } from "../../../components";
 
 const AdmitCardForm = () => {
-  const data = [
-    {
-      name: "Please select",
-    },
-  ];
-  return (
-    <div className='flex justify-between items-center bg-white py-10 px-10 w-[650px] mx-auto border border-gray-300'>
-      <div className='flex flex-col justify-center items-start gap-[52px] -mt-16 font-semibold'>
-        <label className='text-md text-primary-text'>Application ID</label>
-        <label className='text-md text-primary-text'>Password</label>
-        <label className='text-md text-primary-text'>Class</label>
-      </div>
-      <div className='flex flex-col justify-center items-start gap-[52px] -mt-16 font-semibold'>
-        <span className='text-md text-primary-text'>:</span>
-        <span className='text-md text-primary-text'>:</span>
-        <span className='text-md text-primary-text'>:</span>
-      </div>
-      <form className='flex flex-col justify-center items-start gap-7'>
-        <input
-          className='outline-none ring-1 ring-gray-300 p-2 w-96 rounded placeholder-text'
-          type='email'
-          name='name'
-          placeholder='Enter Application ID'
-        />
-        <input
-          className='outline-none ring-1 ring-gray-300 p-2 w-96 rounded placeholder-text'
-          type='email'
-          name='name'
-          placeholder='Enter Password'
-        />
-        {/* Admission Payment selector */}
-        <Selector data={data} style={true} />
+  const data = [{ name: "Please select" }];
 
-        <button className='py-1.5 px-8 bg-primary text-white text-lg rounded'>
+  return (
+    <div className="bg-white shadow-lg rounded-lg p-10 w-[650px] mx-auto border border-gray-200">
+      <h2 className="text-2xl font-bold text-center text-gray-800 mb-8">
+        Admit Card Login
+      </h2>
+
+      <form className="space-y-6">
+        {/* Application ID */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Application ID
+          </label>
+          <input
+            className="outline-none border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary p-3 w-full rounded-md placeholder-gray-400 transition"
+            type="text"
+            name="applicationId"
+            placeholder="Enter your Application ID"
+          />
+        </div>
+
+        {/* Password */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Password
+          </label>
+          <input
+            className="outline-none border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary p-3 w-full rounded-md placeholder-gray-400 transition"
+            type="password"
+            name="password"
+            placeholder="Enter your Password"
+          />
+        </div>
+
+        {/* Class Selector */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Class
+          </label>
+          <Selector data={data} style={true} />
+        </div>
+
+        {/* Submit Button */}
+        <button
+          type="submit"
+          className="w-full bg-primary hover:bg-primary-dark text-white py-3 rounded-md text-lg font-semibold shadow transition"
+        >
           Submit
         </button>
       </form>

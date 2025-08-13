@@ -1,22 +1,21 @@
 import {
   Banner,
   InfoSection,
-  Table,
-  StatisticsSection,
-  PrincipalSection,
   LatestNews,
+  PrincipalSection,
+  StatisticsSection,
+  Table,
 } from "../components";
 
 const Home = () => {
   return (
     <div>
       <head>
-        <meta
-          name='viewport'
-          content='width=device-width, initial-scale=1.0'></meta>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
       </head>
+
       <Banner
-        /* Sending different values for showing alternative text and hiding the button from the banner */
         path={{
           btn: true,
         }}

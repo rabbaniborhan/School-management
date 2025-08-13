@@ -1,141 +1,137 @@
-import React from "react";
-import images from "../../../assets";
 import Image from "next/image";
+import images from "../../../assets";
 
 const AdmissionAdmitCard = () => {
   return (
-    <div className='w-11/12 mx-auto'>
-      <div className='w-full mx-auto pt-5 pb-1 px-14 text-primary-text bg-white relative border border-gray-300'>
-        <div className='absolute lg:top-[30%] lg:left-[235px] xl:left-[350px]'>
-          <Image src={images.bigLogo} height={550} width={550} />
+    <div className="w-11/12 mx-auto">
+      <div className="relative bg-white border border-gray-300 shadow-lg p-10">
+        {/* Watermark Logo */}
+        <div className="absolute inset-0 flex justify-center items-center opacity-10 pointer-events-none">
+          <Image
+            src={images.bigLogo}
+            height={550}
+            width={550}
+            alt="Watermark"
+          />
         </div>
-        <div className='text-center space-y-2'>
-          <Image src={images.schoolLogo} />
-          <h2 className='text-3xl text-bold'>
+
+        {/* Header */}
+        <div className="text-center relative z-10">
+          <Image
+            src={images.schoolLogo}
+            alt="School Logo"
+            className="mx-auto mb-3"
+          />
+          <h2 className="text-3xl font-bold">
             Purba Rampura High School & College
           </h2>
-          <p className='text-sm text-primary-text'>68, East Rampura, Dhaka</p>
-          <h3 className='text-semibold text-xl flex flex-col justify-center items-center gap-1'>
-            Admit Card -2022
-            <span className='bg-gray-400 py-[1px] w-52'></span>
+          <p className="text-sm text-gray-600">68, East Rampura, Dhaka</p>
+          <h3 className="font-semibold text-xl mt-3">
+            Admit Card - 2022
+            <div className="bg-gray-400 h-[1px] w-52 mx-auto mt-1"></div>
           </h3>
         </div>
-        <div className='w-full px-5 mx-auto my-14'>
-          <div className='flex justify-between items-center mt-5 mb-8'>
-            <Image src={images.qr} height={100} width={100} />
-            <Image src={images.studentImage} height={120} width={120} />
-          </div>
-          <div className='flex justify-between capitalize'>
-            <div className='font-corsiva flex justify-between items-center capitalize '>
-              <div className='space-y-5 font-semibold text-base'>
-                <p>name</p>
-                <p>father's name</p>
-                <p>mother's name</p>
-                <p>class</p>
-                <p>exam date</p>
-              </div>
-              <div className='mx-14 space-y-5'>
-                <p>:</p>
-                <p>:</p>
-                <p>:</p>
-                <p>:</p>
-                <p>:</p>
-              </div>
-              <div className='space-y-5 font-bangal font-bold text-md'>
-                <p>Mahmudul Haque</p>
-                <p>Anamul Haque</p>
-                <p>Hosneara Pervin</p>
-                <p>Nine</p>
-                <p>11/12/20022</p>
-              </div>
-            </div>
-            <div className=' flex justify-between capitalize gap-x-7'>
-              <div className='font-semibold text-base'>
-                <p>roll</p>
-              </div>
-              <div className=' space-y-5'>
-                <p>:</p>
-              </div>
-              <div className='font-bangla font-bold flex justify-start items-start flex-nowrap'>
-                <p className='font font-semibold text-lg px-4 border border-primary-text'>
-                  2
-                </p>
-                <p className='font font-semibold text-lg px-4 border border-primary-text'>
-                  2
-                </p>
-                <p className='font font-semibold text-lg px-4 border border-primary-text'>
-                  2
-                </p>
-                <p className='font font-semibold text-lg px-4 border border-primary-text'>
-                  2
-                </p>
-                <p className='font font-semibold text-lg px-4 border border-primary-text'>
-                  2
-                </p>
-                <p className='font font-semibold text-lg px-4 border border-primary-text'>
-                  2
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className='w-full mx-auto mt-40 font-bangla'>
-            <h3 className='font-bold text-xl flex flex-col gap-1 mb-5'>
-              নির্দেশাবলীঃ
-              <span className='bg-gray-400 py-[1px] w-52'></span>
-            </h3>
 
-            <div className='mb-14 space-y-6'>
-              <p className='text-sm font-[500]'>
-                ১. অনলাইনে প্রদত্ত প্রবেশপত্র অবশ্যই A4 সাইজের অফসেট কাগজে কালার
-                প্রিন্ট করতে হবে। প্রবেশপত্রে প্রার্থীর রঙিন ছবি এবং তথ্যসমূহ
-                স্পষ্টভাবে মুদ্রিত থাকতে হবে। অনলাইনে আবেদন করার সময় আপলোডকৃত
-                ছবিটিই চূড়ান্ত বলে গণ্য হবে।
-              </p>
-              <p className='text-sm font-[500]'>
-                ২.।Pay Slip Download করার জন্য এখানে ক্লিক করুন এবং Student
-                Applicant Copy Download করার জন্য এখানে ক্লিক করুন।
-              </p>
+        {/* Student Info */}
+        <div className="relative z-10 mt-10">
+          <div className="flex justify-between mb-8">
+            <Image src={images.qr} height={100} width={100} alt="QR Code" />
+            <Image
+              src={images.studentImage}
+              height={120}
+              width={120}
+              alt="Student"
+            />
+          </div>
+
+          {/* Grid Layout for Details */}
+          <div className="grid grid-cols-2 gap-8">
+            {/* Left Section */}
+            <div className="space-y-4">
+              {[
+                ["Name", "Mahmudul Haque"],
+                ["Father's Name", "Anamul Haque"],
+                ["Mother's Name", "Hosneara Pervin"],
+                ["Class", "Nine"],
+                ["Exam Date", "11/12/20022"],
+              ].map(([label, value], i) => (
+                <div key={i} className="flex">
+                  <span className="font-semibold w-32">{label}</span>
+                  <span className="mx-2">:</span>
+                  <span className="font-bold">{value}</span>
+                </div>
+              ))}
             </div>
-            <div className='mb-14 space-y-6'>
-              <p className='text-sm font-[500]'>
-                ৩.। Download কৃত Pay Slip ও Applicant Copy সংশ্লিষ্ট প্রতিষ্ঠানে
-                জমা দিন এবং আপনার সন্তানের ভর্তি প্রক্রিয়া সম্পূর্ণ করুন।
-              </p>
-              <p className='text-sm font-[500]'>
-                ৪. Online এ Admission Fee Payment এর জন্য Student ID জানা আবশ্যক
-                । Student ID ব্যবহার করে আপনার Admission ফিস কত হয়েছে বা কত টাকা
-                পরিশোধ করতে হবে তা জানতে এবং Admission ফিস এর টাকা পরিশোধ করুন।
-              </p>
-              <p className='text-sm font-[500]'>
-                ৫.।Pay Slip Download করার জন্য এখানে ক্লিক করুন এবং Student
-                Applicant Copy Download করার জন্য এখানে ক্লিক করুন।
-              </p>
+
+            {/* Right Section */}
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="font-semibold">Roll</span>
+                <span>:</span>
+                <div className="flex gap-1">
+                  {Array(6)
+                    .fill("2")
+                    .map((digit, i) => (
+                      <span
+                        key={i}
+                        className="px-4 border border-gray-700 font-semibold text-lg"
+                      >
+                        {digit}
+                      </span>
+                    ))}
+                </div>
+              </div>
             </div>
-            <p className='text-sm font-[500]'>
-              ৬.। Download কৃত Pay Slip ও Applicant Copy সংশ্লিষ্ট প্রতিষ্ঠানে
-              জমা দিন এবং আপনার সন্তানের ভর্তি প্রক্রিয়া সম্পূর্ণ করুন।
-            </p>
+          </div>
+        </div>
+
+        {/* Instructions */}
+        <div className="relative z-10 mt-14 text-sm space-y-4 leading-relaxed">
+          <h3 className="font-bold text-xl mb-4">
+            নির্দেশাবলীঃ
+            <div className="bg-gray-400 h-[1px] w-52 mt-1"></div>
+          </h3>
+          <p>
+            ১. অনলাইনে প্রদত্ত প্রবেশপত্র অবশ্যই A4 সাইজের অফসেট কাগজে কালার
+            প্রিন্ট করতে হবে...
+          </p>
+          <p>
+            ২. Pay Slip Download করার জন্য এখানে ক্লিক করুন এবং Student
+            Applicant Copy...
+          </p>
+          <p>
+            ৩. Download কৃত Pay Slip ও Applicant Copy সংশ্লিষ্ট প্রতিষ্ঠানে জমা
+            দিন...
+          </p>
+          <p>
+            ৪. Online এ Admission Fee Payment এর জন্য Student ID জানা আবশ্যক...
+          </p>
+          <p>৫. Pay Slip Download করার জন্য এখানে ক্লিক করুন...</p>
+          <p>
+            ৬. Download কৃত Pay Slip ও Applicant Copy সংশ্লিষ্ট প্রতিষ্ঠানে জমা
+            দিন...
+          </p>
+        </div>
+
+        {/* Footer Signatures */}
+        <div className="flex justify-between mt-20 relative z-10">
+          <div>
+            <div className="bg-gray-800 h-[1px] w-64 mb-1"></div>
+            <p className="italic">Received By</p>
           </div>
           <div>
-            <div className='flex justify-between items-center mt-40'>
-              <h3 className='text-semibold text-md flex flex-col justify-center items-start gap-1 italic font-semibold'>
-                <span className='bg-gray-800 py-[0.5px] w-64'></span>
-                Received By
-              </h3>
-              <h3 className='text-semibold text-md flex flex-col justify-center items-start gap-1 italic font-semibold'>
-                <span className='bg-gray-800 py-[0.5px] w-64'></span>
-                Payment By
-              </h3>
-            </div>
+            <div className="bg-gray-800 h-[1px] w-64 mb-1"></div>
+            <p className="italic">Payment By</p>
           </div>
         </div>
       </div>
 
-      <div className='w-full flex justify-end items-end gap-3 mx-auto my-16'>
-        <button className='bg-yellow text-white py-3 w-36 rounded'>
+      {/* Action Buttons */}
+      <div className="flex justify-end gap-3 mt-8 mb-16">
+        <button className="bg-yellow hover:bg-yellow-600 text-white py-2 px-6 rounded shadow">
           Print
         </button>
-        <button className='bg-primary text-white py-3 w-36 rounded'>
+        <button className="bg-primary text-white py-2 px-6 rounded shadow">
           Download
         </button>
       </div>

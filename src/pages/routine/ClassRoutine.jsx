@@ -1,37 +1,69 @@
 import Image from "next/image";
-import React from "react";
+import { useRef } from "react";
 import images from "../../assets";
 import ClassRoutineTableData from "./ClassRoutineTableData";
 
 const ClassRoutine = ({ classRoutineData }) => {
+  const tableRef = useRef();
+  const handlePrint = () => {
+    if (!tableRef.current) return;
+    const printContents = tableRef.current.innerHTML;
+    const originalContents = document.body.innerHTML;
+
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+    // window.location.reload(); // reload to restore event listeners & page
+  };
+
+  // const handleDownload = async () => {
+  //   if (!tableRef.current) return;
+  //   console.log("borhan");
+  //   const element = tableRef.current;
+  //   const canvas = await html2canvas(element, { scale: 2 });
+  //   const data = canvas.toDataURL("image/png");
+
+  //   const pdf = new jsPDF("landscape", "pt", "a4");
+  //   const imgProps = pdf.getImageProperties(data);
+  //   const pdfWidth = pdf.internal.pageSize.getWidth();
+  //   const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+  //   pdf.addImage(data, "PNG", 0, 0, pdfWidth, pdfHeight);
+  //   pdf.save("class-routine.pdf");
+  // };
+
   return (
     <div>
-      <div className='lg:w-11/12 mx-auto py-10 lg:px-10 px-5 text-primary-text bg-white relative border border-gray-300 overflow-x-auto'>
-        <div className='absolute lg:block hidden lg:top-1/2 lg:left-1/2 -translate-x-1/2 -translate-y-1/2'>
+      <div
+        ref={tableRef}
+        className="lg:w-11/12 mx-auto py-10 lg:px-10 px-5 text-primary-text bg-white relative border border-gray-300 overflow-x-auto"
+      >
+        <div className="absolute lg:block hidden lg:top-1/2 lg:left-1/2 -translate-x-1/2 -translate-y-1/2">
           <Image src={images.bigLogo} />
         </div>
-        <div className='text-center space-y-2'>
+        <div className="text-center space-y-2">
           <Image src={images.schoolLogo} />
-          <h2 className='text-3xl text-bold'>
+          <h2 className="text-3xl text-bold">
             Purba Rampura High School & College
           </h2>
-          <h3 className='text-semibold text-xl flex flex-col justify-center items-center gap-1'>
+          <h3 className="text-semibold text-xl flex flex-col justify-center items-center gap-1">
             Class Routine - 2022
-            <span className='bg-gray-400 py-[1px] w-52'></span>
+            <span className="bg-gray-400 py-[1px] w-52"></span>
           </h3>
           <p>Class -</p>
         </div>
-        <div className='overflow-x-auto lg:overflow-hidden'>
-          <table className='lg:w-full my-10'>
+        <div className="overflow-x-auto lg:overflow-hidden">
+          <table className="lg:w-full my-10">
             <thead>
               <tr>
-                <th className='text-2xl border-[0.5px] border-gray-400 py-2 px-10'>
+                <th className="text-2xl border-[0.5px] border-gray-400 py-2 px-10">
                   Day
                 </th>
                 {classRoutineData?.map((item, i) => (
                   <th
-                    className='border-[0.5px] border-gray-400 py-2 px-3'
-                    key={i}>
+                    className="border-[0.5px] border-gray-400 py-2 px-3"
+                    key={i}
+                  >
                     {item.time}
                   </th>
                 ))}
@@ -50,11 +82,17 @@ const ClassRoutine = ({ classRoutineData }) => {
         </div>
       </div>
 
-      <div className='flex justify-end items-end gap-3 w-11/12 mx-auto my-16'>
-        <button className='bg-yellow text-white py-3 w-36 rounded'>
+      <div className="flex justify-end items-end gap-3 w-11/12 mx-auto my-16">
+        <button
+          onClick={handlePrint}
+          className="bg-yellow text-white py-3 w-36 rounded"
+        >
           Print
         </button>
-        <button className='bg-primary text-white py-3 w-36 rounded'>
+        <button
+          // onClick={handleDownload}
+          className="bg-primary text-white py-3 w-36 rounded"
+        >
           Download
         </button>
       </div>
