@@ -1,4 +1,5 @@
 @import url("https://fonts.maateen.me/kalpurush/font.css");
+@import "tailwindcss";
 
 body {
   background: #f2fbfa;
@@ -14,10 +15,6 @@ input::placeholder {
 .swal-button--confirm {
   background: #1eb3a6 !important;
 }
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @layer utilities {
   .btn-polygon {
